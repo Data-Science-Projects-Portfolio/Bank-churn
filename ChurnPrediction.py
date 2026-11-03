@@ -1,5 +1,5 @@
 # ==============================================
-# EVERY TEAM MEMBER SHOULD FOLLOW THIS PROCESS EVERYTIME THEY WORK ON THE PROJECT 
+# EVERY TEAM MEMBER SHOULD FOLLOW THIS PROCESS
 # ==============================================
 
 # UPDATE MAIN BRANCH
@@ -24,7 +24,7 @@
 
 # PUSH CHANGES
 # ---------------------
-# git push origin feature/my-task
+# git push 
 
 # =============================================================================
 # PHASE 1: BUSINESS UNDERSTANDING
