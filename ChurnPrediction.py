@@ -1,5 +1,5 @@
 # ==============================================
-# EVERY TEAM MEMBER SHOULD FOLLOW THIS PROCESS EVERYTIME THEY WORK ON THE PROJECT 
+# EVERY TEAM MEMBER SHOULD FOLLOW THIS PROCESS
 # ==============================================
 
 # UPDATE MAIN BRANCH
@@ -24,7 +24,7 @@
 
 # PUSH CHANGES
 # ---------------------
-# git push origin feature/my-task
+# git push 
 
 # =============================================================================
 # PHASE 1: BUSINESS UNDERSTANDING
@@ -650,10 +650,42 @@ plt.show()
 gb_pipeline.fit(X_train, y_train)
 y_proba_gb_test = gb_pipeline.predict_proba(X_test)[:, 1]
 y_pred_optimized = (y_proba_gb_test >= best_threshold).astype(int)
+# ============================================
+# PHASE 5: SAVE TRAINED MODEL FOR DEPLOYMENT - Betty's edit
+# ============================================
+
+import joblib
+
+# Save the trained Gradient Boosting pipeline
+# This includes preprocessing and the model
+
+joblib.dump(
+    gb_pipeline,
+    "churn_prediction_model.joblib"
+)
+
+# Save the optimized decision threshold
+joblib.dump(
+    float(best_threshold),
+    "churn_decision_threshold.joblib"
+)
+
+print("Model and decision threshold saved successfully!")
+import os  #Betty's Edit
+
+print("===================================")
+print("MODEL SAVING VERIFICATION")
+print("===================================")
+
+print("Current working directory:", os.getcwd())
+
+print("Model saved:", os.path.exists("churn_prediction_model.joblib"))
+
+print("Threshold saved:", os.path.exists("churn_decision_threshold.joblib"))
 
 print("\nClassification Report with Validation-Selected Threshold:")
 print(classification_report(y_test, y_pred_optimized, zero_division=0))
-print(f"Test ROC-AUC: {roc_auc_score(y_test, y_proba_gb_test):.4f}")
+print(f"Test ROC-AUC: {roc_auc_score(y_test, y_proba_gb_test):.4f}")   #Betty's edit
 
 #Step 6: SHAP Explainability Analysis
 #use SHAP (SHapley Additive exPlanations) to interpret our Gradient Boosting model's predictions
